@@ -38,7 +38,7 @@ def check(container, branch, revision):
                 identity = json.load(reply)
             if healthy and identity["branch"] == branch and identity["commit"] == revision:
                 return {"url": url, **identity}
-        except (URLError, TimeoutError, ValueError, KeyError):
+        except (URLError, ConnectionError, TimeoutError, ValueError, KeyError):
             pass
         if attempt < 9:
             time.sleep(1)
